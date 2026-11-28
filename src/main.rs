@@ -1,5 +1,11 @@
 fn sum_with_missing(numbers: Vec<Option<i32>>) -> i32 {
-    todo!();
+    let mut sum = 0i32;
+    for number in numbers {
+        if number.is_some() {
+            sum+=number.unwrap();
+        }
+    }
+    sum
 }
 
 fn main() {
