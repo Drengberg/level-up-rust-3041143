@@ -1,7 +1,13 @@
-fn weeks_between(a: &str, b: &str) -> i32 {
-    todo!()
-}
+use chrono::NaiveDate;
 
+fn weeks_between(a: &str, b: &str) -> i32 {
+    let date_a = NaiveDate::parse_from_str(a, "%Y-%m-%d").unwrap();
+    let date_b = NaiveDate::parse_from_str(b, "%Y-%m-%d").unwrap();
+
+    let days: i32 = date_b.signed_duration_since(date_a).num_days() as i32;
+
+    days / 7
+}
 fn main() {
     let n_weeks = weeks_between("2010-01-21", "2010-10-21");
 
